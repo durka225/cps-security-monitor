@@ -127,6 +127,3 @@ wait_queue_head_t *cps_rb_wait_queue(void)
 {
 	return &g_rb.waitq;
 }
-
-/* TODO: maybe expose capacity via module_param */
-

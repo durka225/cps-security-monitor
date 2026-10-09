@@ -1,4 +1,4 @@
-﻿#include <linux/binfmts.h>
+#include <linux/binfmts.h>
 #include <linux/cred.h>
 #include <linux/sched.h>
 #include <linux/string.h>
@@ -46,7 +46,6 @@ static void cps_probe_exec(void *data, struct task_struct *task,
 	if (bprm && bprm->filename)
 		strscpy(evt.detail, bprm->filename, sizeof(evt.detail));
 
-	// pr_info("cps_secmon: proc pid=%d\n", evt.pid);
 	cps_rb_push(&evt);
 }
 
@@ -67,7 +66,6 @@ static void cps_probe_exit(void *data, struct task_struct *task)
 	snprintf(evt.detail, sizeof(evt.detail), "exit_code=%d",
 		 task->exit_code);
 
-	// pr_info("cps_secmon: proc pid=%d\n", evt.pid);
 	cps_rb_push(&evt);
 }
 

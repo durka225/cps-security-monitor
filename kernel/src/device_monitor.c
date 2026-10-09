@@ -207,6 +207,3 @@ void cps_device_monitor_destroy(void)
 		g_net_registered = false;
 	}
 }
-
-/* FIXME: test usb notifier when usbcore is module */
-
