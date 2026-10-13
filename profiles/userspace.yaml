@@ -1,0 +1,30 @@
+schema: cps.monitor/v1
+profile: userspace
+core: {queue_records: 1024, default_interval_ms: 1000}
+policy: policies/default.yaml
+monitors:
+  - id: 100
+    name: file-integrity
+    provider: fs.integrity
+    required: true
+    select: {"paths": ["/etc/passwd", "/etc/group"]}
+    events: ["created", "modified", "deleted"]
+    interval_ms: 30000
+  - id: 110
+    name: secure-boot
+    provider: security.boot
+    required: true
+    metrics: ["status"]
+    interval_ms: 30000
+  - id: 120
+    name: encrypted-root
+    provider: storage.rootfs
+    required: true
+    metrics: ["status"]
+    interval_ms: 30000
+  - id: 130
+    name: system
+    provider: system.metrics
+    required: true
+    metrics: ["cpu_percent", "ram_bytes", "temperature_c", "storage_percent", "kernel_taint", "ports"]
+    interval_ms: 1000

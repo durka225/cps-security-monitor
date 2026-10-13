@@ -1,0 +1,51 @@
+{
+  "id": 100,
+  "provider": "media.topology",
+  "api": 1,
+  "space": "userspace",
+  "selectors": {
+    "device": {
+      "id": 1,
+      "type": "path",
+      "max_bytes": 128,
+      "pattern": "^/dev/media[0-9]+$"
+    }
+  },
+  "events": {
+    "topology_changed": {
+      "id": 1,
+      "fields": [
+        "name",
+        "entities",
+        "links"
+      ]
+    }
+  },
+  "metrics": {},
+  "fields": {
+    "name": {
+      "id": 1,
+      "type": "string",
+      "title": "Имя",
+      "max_bytes": 64
+    },
+    "entities": {
+      "id": 2,
+      "type": "u32",
+      "title": "Сущности"
+    },
+    "links": {
+      "id": 3,
+      "type": "u32",
+      "title": "Связи"
+    }
+  },
+  "ui": {
+    "title": "Камера / CSI",
+    "description": "Изменения топологии устройств Media Controller.",
+    "identity": [
+      "name"
+    ],
+    "level": "Media Controller"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": 103,
+  "provider": "storage.rootfs",
+  "api": 1,
+  "space": "userspace",
+  "selectors": {},
+  "events": {},
+  "metrics": {
+    "status": {
+      "id": 1,
+      "title": "Шифрование rootfs",
+      "unit": "",
+      "type": "string"
+    }
+  },
+  "fields": {},
+  "ui": {
+    "title": "Шифрование rootfs",
+    "description": "Проверка цепочки блочных устройств корневой ФС.",
+    "identity": [],
+    "level": "mountinfo / sysfs"
+  }
+}

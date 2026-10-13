@@ -1,0 +1,53 @@
+{
+  "id": 104,
+  "provider": "system.metrics",
+  "api": 1,
+  "space": "userspace",
+  "selectors": {},
+  "events": {},
+  "metrics": {
+    "cpu_percent": {
+      "id": 1,
+      "title": "Загрузка ЦП",
+      "unit": "%",
+      "type": "number"
+    },
+    "ram_bytes": {
+      "id": 2,
+      "title": "Используемая память",
+      "unit": "Б",
+      "type": "u64"
+    },
+    "temperature_c": {
+      "id": 3,
+      "title": "Температура",
+      "unit": "°C",
+      "type": "number"
+    },
+    "storage_percent": {
+      "id": 4,
+      "title": "Диск",
+      "unit": "%",
+      "type": "number"
+    },
+    "kernel_taint": {
+      "id": 5,
+      "title": "Kernel taint",
+      "unit": "",
+      "type": "u64"
+    },
+    "ports": {
+      "id": 6,
+      "title": "TCP-порты",
+      "unit": "портов",
+      "type": "u64"
+    }
+  },
+  "fields": {},
+  "ui": {
+    "title": "Ресурсы системы",
+    "description": "Нагрузка процессора, память, температура и состояние ядра.",
+    "identity": [],
+    "level": "procfs / sysfs"
+  }
+}

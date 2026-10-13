@@ -1,0 +1,23 @@
+{
+  "id": 102,
+  "provider": "security.boot",
+  "api": 1,
+  "space": "userspace",
+  "selectors": {},
+  "events": {},
+  "metrics": {
+    "status": {
+      "id": 1,
+      "title": "Secure Boot",
+      "unit": "",
+      "type": "string"
+    }
+  },
+  "fields": {},
+  "ui": {
+    "title": "Secure Boot",
+    "description": "Чтение переменной SecureBoot на доступных UEFI-системах.",
+    "identity": [],
+    "level": "UEFI efivars"
+  }
+}

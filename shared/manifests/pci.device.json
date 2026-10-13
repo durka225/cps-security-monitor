@@ -1,0 +1,98 @@
+{
+  "id": 1,
+  "provider": "pci.device",
+  "api": 1,
+  "space": "kernel",
+  "selectors": {
+    "bus": {
+      "id": 1,
+      "type": "u32",
+      "field": "bus",
+      "max": 255,
+      "wildcard": true
+    }
+  },
+  "events": {
+    "add": {
+      "id": 1,
+      "fields": [
+        "name",
+        "bus",
+        "vendor",
+        "device",
+        "cls"
+      ]
+    },
+    "remove": {
+      "id": 2,
+      "fields": [
+        "name",
+        "bus",
+        "vendor",
+        "device",
+        "cls"
+      ]
+    },
+    "bind": {
+      "id": 3,
+      "fields": [
+        "name",
+        "bus",
+        "vendor",
+        "device",
+        "cls"
+      ]
+    },
+    "unbind": {
+      "id": 4,
+      "fields": [
+        "name",
+        "bus",
+        "vendor",
+        "device",
+        "cls"
+      ]
+    }
+  },
+  "metrics": {},
+  "fields": {
+    "name": {
+      "id": 1,
+      "type": "string",
+      "title": "Имя",
+      "max_bytes": 64
+    },
+    "bus": {
+      "id": 2,
+      "type": "u32",
+      "title": "Шина"
+    },
+    "vendor": {
+      "id": 3,
+      "type": "u16",
+      "title": "Производитель",
+      "display": "hex"
+    },
+    "device": {
+      "id": 4,
+      "type": "u16",
+      "title": "Устройство",
+      "display": "hex"
+    },
+    "cls": {
+      "id": 5,
+      "type": "u32",
+      "title": "Класс",
+      "display": "hex"
+    }
+  },
+  "ui": {
+    "title": "PCI Express",
+    "description": "Регистрация устройств PCIe и привязка драйверов.",
+    "identity": [
+      "name"
+    ],
+    "level": "Linux bus"
+  },
+  "module": "cps_pci"
+}

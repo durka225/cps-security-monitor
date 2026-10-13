@@ -1,0 +1,45 @@
+{
+  "id": 4,
+  "provider": "kernel.module",
+  "api": 1,
+  "space": "kernel",
+  "selectors": {},
+  "events": {
+    "coming": {
+      "id": 1,
+      "fields": [
+        "name"
+      ]
+    },
+    "live": {
+      "id": 2,
+      "fields": [
+        "name"
+      ]
+    },
+    "going": {
+      "id": 3,
+      "fields": [
+        "name"
+      ]
+    }
+  },
+  "metrics": {},
+  "fields": {
+    "name": {
+      "id": 1,
+      "type": "string",
+      "title": "Имя",
+      "max_bytes": 64
+    }
+  },
+  "ui": {
+    "title": "Модули ядра",
+    "description": "Состояния загрузки и выгрузки модулей Linux.",
+    "identity": [
+      "name"
+    ],
+    "level": "Module notifier"
+  },
+  "module": "cps_module"
+}

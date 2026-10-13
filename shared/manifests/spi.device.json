@@ -1,0 +1,76 @@
+{
+  "id": 6,
+  "provider": "spi.device",
+  "api": 1,
+  "space": "kernel",
+  "selectors": {
+    "bus": {
+      "id": 1,
+      "type": "u32",
+      "field": "bus",
+      "wildcard": true
+    }
+  },
+  "events": {
+    "add": {
+      "id": 1,
+      "fields": [
+        "name",
+        "bus",
+        "chip_select"
+      ]
+    },
+    "remove": {
+      "id": 2,
+      "fields": [
+        "name",
+        "bus",
+        "chip_select"
+      ]
+    },
+    "bind": {
+      "id": 3,
+      "fields": [
+        "name",
+        "bus",
+        "chip_select"
+      ]
+    },
+    "unbind": {
+      "id": 4,
+      "fields": [
+        "name",
+        "bus",
+        "chip_select"
+      ]
+    }
+  },
+  "metrics": {},
+  "fields": {
+    "name": {
+      "id": 1,
+      "type": "string",
+      "title": "Имя",
+      "max_bytes": 64
+    },
+    "bus": {
+      "id": 2,
+      "type": "u32",
+      "title": "Шина"
+    },
+    "chip_select": {
+      "id": 3,
+      "type": "u16",
+      "title": "Chip select"
+    }
+  },
+  "ui": {
+    "title": "SPI",
+    "description": "Логическая регистрация устройств SPI в Linux.",
+    "identity": [
+      "name"
+    ],
+    "level": "Linux bus"
+  },
+  "module": "cps_spi"
+}

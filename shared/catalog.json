@@ -1,0 +1,752 @@
+{
+  "schema": "cps.catalog/v1",
+  "providers": [
+    {
+      "id": 1,
+      "provider": "pci.device",
+      "api": 1,
+      "space": "kernel",
+      "selectors": {
+        "bus": {
+          "id": 1,
+          "type": "u32",
+          "field": "bus",
+          "max": 255,
+          "wildcard": true
+        }
+      },
+      "events": {
+        "add": {
+          "id": 1,
+          "fields": [
+            "name",
+            "bus",
+            "vendor",
+            "device",
+            "cls"
+          ]
+        },
+        "remove": {
+          "id": 2,
+          "fields": [
+            "name",
+            "bus",
+            "vendor",
+            "device",
+            "cls"
+          ]
+        },
+        "bind": {
+          "id": 3,
+          "fields": [
+            "name",
+            "bus",
+            "vendor",
+            "device",
+            "cls"
+          ]
+        },
+        "unbind": {
+          "id": 4,
+          "fields": [
+            "name",
+            "bus",
+            "vendor",
+            "device",
+            "cls"
+          ]
+        }
+      },
+      "metrics": {},
+      "fields": {
+        "name": {
+          "id": 1,
+          "type": "string",
+          "title": "Имя",
+          "max_bytes": 64
+        },
+        "bus": {
+          "id": 2,
+          "type": "u32",
+          "title": "Шина"
+        },
+        "vendor": {
+          "id": 3,
+          "type": "u16",
+          "title": "Производитель",
+          "display": "hex"
+        },
+        "device": {
+          "id": 4,
+          "type": "u16",
+          "title": "Устройство",
+          "display": "hex"
+        },
+        "cls": {
+          "id": 5,
+          "type": "u32",
+          "title": "Класс",
+          "display": "hex"
+        }
+      },
+      "ui": {
+        "title": "PCI Express",
+        "description": "Регистрация устройств PCIe и привязка драйверов.",
+        "identity": [
+          "name"
+        ],
+        "level": "Linux bus"
+      },
+      "module": "cps_pci"
+    },
+    {
+      "id": 2,
+      "provider": "usb.device",
+      "api": 1,
+      "space": "kernel",
+      "selectors": {
+        "bus": {
+          "id": 1,
+          "type": "u32",
+          "field": "bus",
+          "max": 255,
+          "wildcard": true
+        }
+      },
+      "events": {
+        "add": {
+          "id": 1,
+          "fields": [
+            "name",
+            "bus",
+            "vendor",
+            "device",
+            "cls",
+            "speed",
+            "hid"
+          ]
+        },
+        "remove": {
+          "id": 2,
+          "fields": [
+            "name",
+            "bus",
+            "vendor",
+            "device",
+            "cls",
+            "speed",
+            "hid"
+          ]
+        }
+      },
+      "metrics": {},
+      "fields": {
+        "name": {
+          "id": 1,
+          "type": "string",
+          "title": "Имя",
+          "max_bytes": 64
+        },
+        "bus": {
+          "id": 2,
+          "type": "u32",
+          "title": "Шина"
+        },
+        "vendor": {
+          "id": 3,
+          "type": "u16",
+          "title": "Производитель",
+          "display": "hex"
+        },
+        "device": {
+          "id": 4,
+          "type": "u16",
+          "title": "Устройство",
+          "display": "hex"
+        },
+        "cls": {
+          "id": 5,
+          "type": "u32",
+          "title": "Класс",
+          "display": "hex"
+        },
+        "speed": {
+          "id": 6,
+          "type": "u32",
+          "title": "Скорость USB"
+        },
+        "hid": {
+          "id": 7,
+          "type": "bool",
+          "title": "HID"
+        }
+      },
+      "ui": {
+        "title": "USB",
+        "description": "Регистрация USB-устройств и сведения об интерфейсах HID.",
+        "identity": [
+          "name"
+        ],
+        "level": "USB notifier"
+      },
+      "module": "cps_usb"
+    },
+    {
+      "id": 3,
+      "provider": "net.local",
+      "api": 1,
+      "space": "kernel",
+      "selectors": {
+        "family": {
+          "id": 1,
+          "type": "enum",
+          "field": "family",
+          "values": {
+            "ipv4": 4,
+            "ipv6": 6
+          },
+          "min": 4,
+          "max": 6,
+          "list": true
+        }
+      },
+      "events": {},
+      "metrics": {
+        "rx_bytes": {
+          "id": 1,
+          "title": "Входящий объём",
+          "unit": "Б",
+          "type": "u64"
+        },
+        "tx_bytes": {
+          "id": 2,
+          "title": "Исходящий объём",
+          "unit": "Б",
+          "type": "u64"
+        },
+        "rx_packets": {
+          "id": 3,
+          "title": "Входящие пакеты",
+          "unit": "пак.",
+          "type": "u64"
+        },
+        "tx_packets": {
+          "id": 4,
+          "title": "Исходящие пакеты",
+          "unit": "пак.",
+          "type": "u64"
+        },
+        "rx_bytes_per_sec": {
+          "id": 5,
+          "title": "Входящая скорость",
+          "unit": "Б/с",
+          "type": "u64"
+        },
+        "tx_bytes_per_sec": {
+          "id": 6,
+          "title": "Исходящая скорость",
+          "unit": "Б/с",
+          "type": "u64"
+        }
+      },
+      "fields": {
+        "value": {
+          "id": 1,
+          "type": "u64",
+          "title": "Значение"
+        },
+        "family": {
+          "id": 2,
+          "type": "u16",
+          "title": "Семейство"
+        }
+      },
+      "ui": {
+        "title": "Сеть",
+        "description": "Входящий и исходящий IPv4/IPv6 в пространстве init_net. Содержимое пакетов не собирается.",
+        "identity": [
+          "family"
+        ],
+        "level": "Netfilter"
+      },
+      "module": "cps_net"
+    },
+    {
+      "id": 4,
+      "provider": "kernel.module",
+      "api": 1,
+      "space": "kernel",
+      "selectors": {},
+      "events": {
+        "coming": {
+          "id": 1,
+          "fields": [
+            "name"
+          ]
+        },
+        "live": {
+          "id": 2,
+          "fields": [
+            "name"
+          ]
+        },
+        "going": {
+          "id": 3,
+          "fields": [
+            "name"
+          ]
+        }
+      },
+      "metrics": {},
+      "fields": {
+        "name": {
+          "id": 1,
+          "type": "string",
+          "title": "Имя",
+          "max_bytes": 64
+        }
+      },
+      "ui": {
+        "title": "Модули ядра",
+        "description": "Состояния загрузки и выгрузки модулей Linux.",
+        "identity": [
+          "name"
+        ],
+        "level": "Module notifier"
+      },
+      "module": "cps_module"
+    },
+    {
+      "id": 5,
+      "provider": "i2c.device",
+      "api": 1,
+      "space": "kernel",
+      "selectors": {
+        "adapter": {
+          "id": 1,
+          "type": "u32",
+          "field": "adapter",
+          "wildcard": true
+        },
+        "address": {
+          "id": 2,
+          "type": "u16",
+          "field": "address",
+          "max": 1023,
+          "list": true
+        }
+      },
+      "events": {
+        "add": {
+          "id": 1,
+          "fields": [
+            "name",
+            "adapter",
+            "address"
+          ]
+        },
+        "remove": {
+          "id": 2,
+          "fields": [
+            "name",
+            "adapter",
+            "address"
+          ]
+        },
+        "bind": {
+          "id": 3,
+          "fields": [
+            "name",
+            "adapter",
+            "address"
+          ]
+        },
+        "unbind": {
+          "id": 4,
+          "fields": [
+            "name",
+            "adapter",
+            "address"
+          ]
+        }
+      },
+      "metrics": {},
+      "fields": {
+        "name": {
+          "id": 1,
+          "type": "string",
+          "title": "Имя",
+          "max_bytes": 64
+        },
+        "adapter": {
+          "id": 2,
+          "type": "u32",
+          "title": "Адаптер"
+        },
+        "address": {
+          "id": 3,
+          "type": "u16",
+          "title": "Адрес",
+          "display": "hex"
+        }
+      },
+      "ui": {
+        "title": "I²C",
+        "description": "Логическая регистрация клиентов I²C в Linux.",
+        "identity": [
+          "adapter",
+          "address"
+        ],
+        "level": "Linux bus"
+      },
+      "module": "cps_i2c"
+    },
+    {
+      "id": 6,
+      "provider": "spi.device",
+      "api": 1,
+      "space": "kernel",
+      "selectors": {
+        "bus": {
+          "id": 1,
+          "type": "u32",
+          "field": "bus",
+          "wildcard": true
+        }
+      },
+      "events": {
+        "add": {
+          "id": 1,
+          "fields": [
+            "name",
+            "bus",
+            "chip_select"
+          ]
+        },
+        "remove": {
+          "id": 2,
+          "fields": [
+            "name",
+            "bus",
+            "chip_select"
+          ]
+        },
+        "bind": {
+          "id": 3,
+          "fields": [
+            "name",
+            "bus",
+            "chip_select"
+          ]
+        },
+        "unbind": {
+          "id": 4,
+          "fields": [
+            "name",
+            "bus",
+            "chip_select"
+          ]
+        }
+      },
+      "metrics": {},
+      "fields": {
+        "name": {
+          "id": 1,
+          "type": "string",
+          "title": "Имя",
+          "max_bytes": 64
+        },
+        "bus": {
+          "id": 2,
+          "type": "u32",
+          "title": "Шина"
+        },
+        "chip_select": {
+          "id": 3,
+          "type": "u16",
+          "title": "Chip select"
+        }
+      },
+      "ui": {
+        "title": "SPI",
+        "description": "Логическая регистрация устройств SPI в Linux.",
+        "identity": [
+          "name"
+        ],
+        "level": "Linux bus"
+      },
+      "module": "cps_spi"
+    },
+    {
+      "id": 7,
+      "provider": "platform.device",
+      "api": 1,
+      "space": "kernel",
+      "selectors": {},
+      "events": {
+        "add": {
+          "id": 1,
+          "fields": [
+            "name",
+            "driver"
+          ]
+        },
+        "remove": {
+          "id": 2,
+          "fields": [
+            "name",
+            "driver"
+          ]
+        },
+        "bind": {
+          "id": 3,
+          "fields": [
+            "name",
+            "driver"
+          ]
+        },
+        "unbind": {
+          "id": 4,
+          "fields": [
+            "name",
+            "driver"
+          ]
+        }
+      },
+      "metrics": {},
+      "fields": {
+        "name": {
+          "id": 1,
+          "type": "string",
+          "title": "Имя",
+          "max_bytes": 64
+        },
+        "driver": {
+          "id": 2,
+          "type": "string",
+          "title": "Драйвер",
+          "max_bytes": 64
+        }
+      },
+      "ui": {
+        "title": "Платформа",
+        "description": "Регистрация платформенных устройств и драйверов.",
+        "identity": [
+          "name"
+        ],
+        "level": "Linux bus"
+      },
+      "module": "cps_platform"
+    },
+    {
+      "id": 100,
+      "provider": "media.topology",
+      "api": 1,
+      "space": "userspace",
+      "selectors": {
+        "device": {
+          "id": 1,
+          "type": "path",
+          "max_bytes": 128,
+          "pattern": "^/dev/media[0-9]+$"
+        }
+      },
+      "events": {
+        "topology_changed": {
+          "id": 1,
+          "fields": [
+            "name",
+            "entities",
+            "links"
+          ]
+        }
+      },
+      "metrics": {},
+      "fields": {
+        "name": {
+          "id": 1,
+          "type": "string",
+          "title": "Имя",
+          "max_bytes": 64
+        },
+        "entities": {
+          "id": 2,
+          "type": "u32",
+          "title": "Сущности"
+        },
+        "links": {
+          "id": 3,
+          "type": "u32",
+          "title": "Связи"
+        }
+      },
+      "ui": {
+        "title": "Камера / CSI",
+        "description": "Изменения топологии устройств Media Controller.",
+        "identity": [
+          "name"
+        ],
+        "level": "Media Controller"
+      }
+    },
+    {
+      "id": 101,
+      "provider": "fs.integrity",
+      "api": 1,
+      "space": "userspace",
+      "selectors": {
+        "paths": {
+          "id": 1,
+          "type": "path",
+          "list": true
+        }
+      },
+      "events": {
+        "created": {
+          "id": 1,
+          "fields": [
+            "path",
+            "sha256"
+          ]
+        },
+        "modified": {
+          "id": 2,
+          "fields": [
+            "path",
+            "sha256"
+          ]
+        },
+        "deleted": {
+          "id": 3,
+          "fields": [
+            "path",
+            "sha256"
+          ]
+        }
+      },
+      "metrics": {},
+      "fields": {
+        "path": {
+          "id": 1,
+          "type": "string",
+          "title": "Путь",
+          "max_bytes": 4096
+        },
+        "sha256": {
+          "id": 2,
+          "type": "string",
+          "title": "SHA-256",
+          "max_bytes": 64
+        }
+      },
+      "ui": {
+        "title": "Целостность файлов",
+        "description": "Контроль изменений относительно исходного снимка SHA-256.",
+        "identity": [
+          "path"
+        ],
+        "level": "inotify / SHA-256"
+      }
+    },
+    {
+      "id": 102,
+      "provider": "security.boot",
+      "api": 1,
+      "space": "userspace",
+      "selectors": {},
+      "events": {},
+      "metrics": {
+        "status": {
+          "id": 1,
+          "title": "Secure Boot",
+          "unit": "",
+          "type": "string"
+        }
+      },
+      "fields": {},
+      "ui": {
+        "title": "Secure Boot",
+        "description": "Чтение переменной SecureBoot на доступных UEFI-системах.",
+        "identity": [],
+        "level": "UEFI efivars"
+      }
+    },
+    {
+      "id": 103,
+      "provider": "storage.rootfs",
+      "api": 1,
+      "space": "userspace",
+      "selectors": {},
+      "events": {},
+      "metrics": {
+        "status": {
+          "id": 1,
+          "title": "Шифрование rootfs",
+          "unit": "",
+          "type": "string"
+        }
+      },
+      "fields": {},
+      "ui": {
+        "title": "Шифрование rootfs",
+        "description": "Проверка цепочки блочных устройств корневой ФС.",
+        "identity": [],
+        "level": "mountinfo / sysfs"
+      }
+    },
+    {
+      "id": 104,
+      "provider": "system.metrics",
+      "api": 1,
+      "space": "userspace",
+      "selectors": {},
+      "events": {},
+      "metrics": {
+        "cpu_percent": {
+          "id": 1,
+          "title": "Загрузка ЦП",
+          "unit": "%",
+          "type": "number"
+        },
+        "ram_bytes": {
+          "id": 2,
+          "title": "Используемая память",
+          "unit": "Б",
+          "type": "u64"
+        },
+        "temperature_c": {
+          "id": 3,
+          "title": "Температура",
+          "unit": "°C",
+          "type": "number"
+        },
+        "storage_percent": {
+          "id": 4,
+          "title": "Диск",
+          "unit": "%",
+          "type": "number"
+        },
+        "kernel_taint": {
+          "id": 5,
+          "title": "Kernel taint",
+          "unit": "",
+          "type": "u64"
+        },
+        "ports": {
+          "id": 6,
+          "title": "TCP-порты",
+          "unit": "портов",
+          "type": "u64"
+        }
+      },
+      "fields": {},
+      "ui": {
+        "title": "Ресурсы системы",
+        "description": "Нагрузка процессора, память, температура и состояние ядра.",
+        "identity": [],
+        "level": "procfs / sysfs"
+      }
+    }
+  ],
+  "hash": "47b88b023cc9855299446fa606e01cc05abace214564bb987fc6df3f346c24f0"
+}

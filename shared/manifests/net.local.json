@@ -1,0 +1,80 @@
+{
+  "id": 3,
+  "provider": "net.local",
+  "api": 1,
+  "space": "kernel",
+  "selectors": {
+    "family": {
+      "id": 1,
+      "type": "enum",
+      "field": "family",
+      "values": {
+        "ipv4": 4,
+        "ipv6": 6
+      },
+      "min": 4,
+      "max": 6,
+      "list": true
+    }
+  },
+  "events": {},
+  "metrics": {
+    "rx_bytes": {
+      "id": 1,
+      "title": "Входящий объём",
+      "unit": "Б",
+      "type": "u64"
+    },
+    "tx_bytes": {
+      "id": 2,
+      "title": "Исходящий объём",
+      "unit": "Б",
+      "type": "u64"
+    },
+    "rx_packets": {
+      "id": 3,
+      "title": "Входящие пакеты",
+      "unit": "пак.",
+      "type": "u64"
+    },
+    "tx_packets": {
+      "id": 4,
+      "title": "Исходящие пакеты",
+      "unit": "пак.",
+      "type": "u64"
+    },
+    "rx_bytes_per_sec": {
+      "id": 5,
+      "title": "Входящая скорость",
+      "unit": "Б/с",
+      "type": "u64"
+    },
+    "tx_bytes_per_sec": {
+      "id": 6,
+      "title": "Исходящая скорость",
+      "unit": "Б/с",
+      "type": "u64"
+    }
+  },
+  "fields": {
+    "value": {
+      "id": 1,
+      "type": "u64",
+      "title": "Значение"
+    },
+    "family": {
+      "id": 2,
+      "type": "u16",
+      "title": "Семейство"
+    }
+  },
+  "ui": {
+    "title": "Сеть",
+    "description": "Входящий и исходящий IPv4/IPv6 в пространстве init_net. Содержимое пакетов не собирается.",
+    "identity": [
+      "family"
+    ],
+    "level": "Netfilter"
+  },
+  "module": "cps_net"
+}

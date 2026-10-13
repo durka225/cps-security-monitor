@@ -1,0 +1,61 @@
+{
+  "id": 7,
+  "provider": "platform.device",
+  "api": 1,
+  "space": "kernel",
+  "selectors": {},
+  "events": {
+    "add": {
+      "id": 1,
+      "fields": [
+        "name",
+        "driver"
+      ]
+    },
+    "remove": {
+      "id": 2,
+      "fields": [
+        "name",
+        "driver"
+      ]
+    },
+    "bind": {
+      "id": 3,
+      "fields": [
+        "name",
+        "driver"
+      ]
+    },
+    "unbind": {
+      "id": 4,
+      "fields": [
+        "name",
+        "driver"
+      ]
+    }
+  },
+  "metrics": {},
+  "fields": {
+    "name": {
+      "id": 1,
+      "type": "string",
+      "title": "Имя",
+      "max_bytes": 64
+    },
+    "driver": {
+      "id": 2,
+      "type": "string",
+      "title": "Драйвер",
+      "max_bytes": 64
+    }
+  },
+  "ui": {
+    "title": "Платформа",
+    "description": "Регистрация платформенных устройств и драйверов.",
+    "identity": [
+      "name"
+    ],
+    "level": "Linux bus"
+  },
+  "module": "cps_platform"
+}

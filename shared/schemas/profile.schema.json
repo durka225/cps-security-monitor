@@ -1,0 +1,590 @@
+{
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "cps.monitor/v1"
+    },
+    "profile": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+    },
+    "core": {
+      "type": "object",
+      "properties": {
+        "queue_records": {
+          "enum": [
+            64,
+            128,
+            256,
+            512,
+            1024,
+            2048,
+            4096
+          ]
+        },
+        "default_interval_ms": {
+          "type": "integer",
+          "minimum": 250,
+          "maximum": 60000
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "monitors": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4294967295
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "provider": {
+            "type": "string"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "select": {
+            "type": "object"
+          },
+          "events": {
+            "type": "array"
+          },
+          "metrics": {
+            "type": "array"
+          },
+          "interval_ms": {
+            "type": "integer",
+            "minimum": 250,
+            "maximum": 60000
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "provider",
+          "required"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "oneOf": [
+              {
+                "required": [
+                  "provider"
+                ],
+                "properties": {
+                  "provider": {
+                    "const": "pci.device"
+                  },
+                  "select": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "bus": {
+                        "oneOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 255
+                          },
+                          {
+                            "const": "*"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "events": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "minItems": 1,
+                    "maxItems": 32,
+                    "items": {
+                      "enum": [
+                        "add",
+                        "remove",
+                        "bind",
+                        "unbind"
+                      ]
+                    }
+                  },
+                  "metrics": false
+                }
+              },
+              {
+                "required": [
+                  "provider"
+                ],
+                "properties": {
+                  "provider": {
+                    "const": "usb.device"
+                  },
+                  "select": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "bus": {
+                        "oneOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 255
+                          },
+                          {
+                            "const": "*"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "events": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "minItems": 1,
+                    "maxItems": 32,
+                    "items": {
+                      "enum": [
+                        "add",
+                        "remove"
+                      ]
+                    }
+                  },
+                  "metrics": false
+                }
+              },
+              {
+                "required": [
+                  "provider"
+                ],
+                "properties": {
+                  "provider": {
+                    "const": "net.local"
+                  },
+                  "select": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "family": {
+                        "oneOf": [
+                          {
+                            "enum": [
+                              "ipv4",
+                              "ipv6"
+                            ]
+                          },
+                          {
+                            "type": "array",
+                            "minItems": 1,
+                            "maxItems": 32,
+                            "uniqueItems": true,
+                            "items": {
+                              "enum": [
+                                "ipv4",
+                                "ipv6"
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "events": false,
+                  "metrics": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "minItems": 1,
+                    "maxItems": 32,
+                    "items": {
+                      "enum": [
+                        "rx_bytes",
+                        "tx_bytes",
+                        "rx_packets",
+                        "tx_packets",
+                        "rx_bytes_per_sec",
+                        "tx_bytes_per_sec"
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "required": [
+                  "provider"
+                ],
+                "properties": {
+                  "provider": {
+                    "const": "kernel.module"
+                  },
+                  "select": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {}
+                  },
+                  "events": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "minItems": 1,
+                    "maxItems": 32,
+                    "items": {
+                      "enum": [
+                        "coming",
+                        "live",
+                        "going"
+                      ]
+                    }
+                  },
+                  "metrics": false
+                }
+              },
+              {
+                "required": [
+                  "provider"
+                ],
+                "properties": {
+                  "provider": {
+                    "const": "i2c.device"
+                  },
+                  "select": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "adapter": {
+                        "oneOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                          },
+                          {
+                            "const": "*"
+                          }
+                        ]
+                      },
+                      "address": {
+                        "oneOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 1023
+                          },
+                          {
+                            "type": "array",
+                            "minItems": 1,
+                            "maxItems": 32,
+                            "uniqueItems": true,
+                            "items": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 1023
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "events": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "minItems": 1,
+                    "maxItems": 32,
+                    "items": {
+                      "enum": [
+                        "add",
+                        "remove",
+                        "bind",
+                        "unbind"
+                      ]
+                    }
+                  },
+                  "metrics": false
+                }
+              },
+              {
+                "required": [
+                  "provider"
+                ],
+                "properties": {
+                  "provider": {
+                    "const": "spi.device"
+                  },
+                  "select": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "bus": {
+                        "oneOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                          },
+                          {
+                            "const": "*"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "events": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "minItems": 1,
+                    "maxItems": 32,
+                    "items": {
+                      "enum": [
+                        "add",
+                        "remove",
+                        "bind",
+                        "unbind"
+                      ]
+                    }
+                  },
+                  "metrics": false
+                }
+              },
+              {
+                "required": [
+                  "provider"
+                ],
+                "properties": {
+                  "provider": {
+                    "const": "platform.device"
+                  },
+                  "select": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {}
+                  },
+                  "events": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "minItems": 1,
+                    "maxItems": 32,
+                    "items": {
+                      "enum": [
+                        "add",
+                        "remove",
+                        "bind",
+                        "unbind"
+                      ]
+                    }
+                  },
+                  "metrics": false
+                }
+              },
+              {
+                "required": [
+                  "provider"
+                ],
+                "properties": {
+                  "provider": {
+                    "const": "media.topology"
+                  },
+                  "select": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "device": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128,
+                        "pattern": "^/dev/media[0-9]+$"
+                      }
+                    }
+                  },
+                  "events": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "minItems": 1,
+                    "maxItems": 32,
+                    "items": {
+                      "enum": [
+                        "topology_changed"
+                      ]
+                    }
+                  },
+                  "metrics": false
+                }
+              },
+              {
+                "required": [
+                  "provider"
+                ],
+                "properties": {
+                  "provider": {
+                    "const": "fs.integrity"
+                  },
+                  "select": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "paths": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 4096,
+                            "pattern": "^/"
+                          },
+                          {
+                            "type": "array",
+                            "minItems": 1,
+                            "maxItems": 32,
+                            "uniqueItems": true,
+                            "items": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 4096,
+                              "pattern": "^/"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "events": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "minItems": 1,
+                    "maxItems": 32,
+                    "items": {
+                      "enum": [
+                        "created",
+                        "modified",
+                        "deleted"
+                      ]
+                    }
+                  },
+                  "metrics": false
+                }
+              },
+              {
+                "required": [
+                  "provider"
+                ],
+                "properties": {
+                  "provider": {
+                    "const": "security.boot"
+                  },
+                  "select": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {}
+                  },
+                  "events": false,
+                  "metrics": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "minItems": 1,
+                    "maxItems": 32,
+                    "items": {
+                      "enum": [
+                        "status"
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "required": [
+                  "provider"
+                ],
+                "properties": {
+                  "provider": {
+                    "const": "storage.rootfs"
+                  },
+                  "select": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {}
+                  },
+                  "events": false,
+                  "metrics": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "minItems": 1,
+                    "maxItems": 32,
+                    "items": {
+                      "enum": [
+                        "status"
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "required": [
+                  "provider"
+                ],
+                "properties": {
+                  "provider": {
+                    "const": "system.metrics"
+                  },
+                  "select": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {}
+                  },
+                  "events": false,
+                  "metrics": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "minItems": 1,
+                    "maxItems": 32,
+                    "items": {
+                      "enum": [
+                        "cpu_percent",
+                        "ram_bytes",
+                        "temperature_c",
+                        "storage_percent",
+                        "kernel_taint",
+                        "ports"
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "anyOf": [
+              {
+                "required": [
+                  "events"
+                ]
+              },
+              {
+                "required": [
+                  "metrics"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "policy": {
+      "type": "string",
+      "pattern": "^policies/[a-zA-Z0-9_-]+[.](yaml|json)$"
+    }
+  },
+  "required": [
+    "schema",
+    "profile",
+    "monitors",
+    "policy"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

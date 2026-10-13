@@ -1,0 +1,59 @@
+{
+  "id": 101,
+  "provider": "fs.integrity",
+  "api": 1,
+  "space": "userspace",
+  "selectors": {
+    "paths": {
+      "id": 1,
+      "type": "path",
+      "list": true
+    }
+  },
+  "events": {
+    "created": {
+      "id": 1,
+      "fields": [
+        "path",
+        "sha256"
+      ]
+    },
+    "modified": {
+      "id": 2,
+      "fields": [
+        "path",
+        "sha256"
+      ]
+    },
+    "deleted": {
+      "id": 3,
+      "fields": [
+        "path",
+        "sha256"
+      ]
+    }
+  },
+  "metrics": {},
+  "fields": {
+    "path": {
+      "id": 1,
+      "type": "string",
+      "title": "Путь",
+      "max_bytes": 4096
+    },
+    "sha256": {
+      "id": 2,
+      "type": "string",
+      "title": "SHA-256",
+      "max_bytes": 64
+    }
+  },
+  "ui": {
+    "title": "Целостность файлов",
+    "description": "Контроль изменений относительно исходного снимка SHA-256.",
+    "identity": [
+      "path"
+    ],
+    "level": "inotify / SHA-256"
+  }
+}

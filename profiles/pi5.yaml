@@ -1,0 +1,84 @@
+schema: cps.monitor/v1
+profile: pi5
+core: {queue_records: 1024, default_interval_ms: 1000}
+policy: policies/default.yaml
+monitors:
+  - id: 10
+    name: pcie
+    provider: pci.device
+    required: true
+    select: {"bus": "*"}
+    events: ["add", "remove", "bind", "unbind"]
+  - id: 20
+    name: usb
+    provider: usb.device
+    required: true
+    select: {"bus": "*"}
+    events: ["add", "remove"]
+  - id: 30
+    name: net
+    provider: net.local
+    required: true
+    select: {"family": ["ipv4", "ipv6"]}
+    metrics: ["rx_bytes", "tx_bytes", "rx_packets", "tx_packets", "rx_bytes_per_sec", "tx_bytes_per_sec"]
+    interval_ms: 1000
+  - id: 40
+    name: kernel-modules
+    provider: kernel.module
+    required: true
+    events: ["coming", "live", "going"]
+  - id: 50
+    name: i2c-all
+    provider: i2c.device
+    required: false
+    select: {"adapter": "*"}
+    events: ["add", "remove", "bind", "unbind"]
+  - id: 51
+    name: i2c-trusted-sensors
+    provider: i2c.device
+    required: false
+    select: {"adapter": 1, "address": [72, 104]}
+    events: ["add", "remove"]
+  - id: 60
+    name: csi
+    provider: media.topology
+    required: false
+    select: {"device": "/dev/media0"}
+    events: ["topology_changed"]
+    interval_ms: 2000
+  - id: 70
+    name: spi
+    provider: spi.device
+    required: false
+    select: {"bus": "*"}
+    events: ["add", "remove", "bind", "unbind"]
+  - id: 80
+    name: platform
+    provider: platform.device
+    required: false
+    events: ["add", "remove", "bind", "unbind"]
+  - id: 100
+    name: file-integrity
+    provider: fs.integrity
+    required: true
+    select: {"paths": ["/etc/passwd", "/etc/group"]}
+    events: ["created", "modified", "deleted"]
+    interval_ms: 30000
+  - id: 110
+    name: secure-boot
+    provider: security.boot
+    required: true
+    metrics: ["status"]
+    interval_ms: 30000
+  - id: 120
+    name: encrypted-root
+    provider: storage.rootfs
+    required: true
+    metrics: ["status"]
+    interval_ms: 30000
+  - id: 130
+    name: system
+    provider: system.metrics
+    required: true
+    metrics: ["cpu_percent", "ram_bytes", "temperature_c", "storage_percent", "kernel_taint", "ports"]
+    interval_ms: 1000

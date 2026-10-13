@@ -1,0 +1,224 @@
+{
+  "schema": "cps.policy/v1",
+  "rules": [
+    {
+      "id": "unknown-pci",
+      "match": {
+        "provider": "pci.device",
+        "event": "add",
+        "where": [
+          {
+            "field": "vendor",
+            "op": "not_trusted",
+            "value": "pci-vendors"
+          }
+        ]
+      },
+      "severity": "high",
+      "title": "Неизвестное устройство PCIe",
+      "dedup_ms": 30000
+    },
+    {
+      "id": "unknown-usb",
+      "match": {
+        "provider": "usb.device",
+        "event": "add",
+        "where": [
+          {
+            "field": "vendor",
+            "op": "not_trusted",
+            "value": "usb-vendors"
+          }
+        ]
+      },
+      "severity": "high",
+      "title": "Подключено неизвестное USB-устройство",
+      "dedup_ms": 30000
+    },
+    {
+      "id": "usb-hid",
+      "match": {
+        "provider": "usb.device",
+        "event": "add",
+        "where": [
+          {
+            "field": "hid",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "severity": "medium",
+      "title": "Обнаружен USB-интерфейс HID",
+      "dedup_ms": 30000
+    },
+    {
+      "id": "unknown-i2c",
+      "match": {
+        "provider": "i2c.device",
+        "event": "add",
+        "monitor": 50,
+        "where": [
+          {
+            "field": "address",
+            "op": "not_trusted",
+            "value": "i2c-addresses"
+          }
+        ]
+      },
+      "severity": "high",
+      "title": "Неизвестный адрес I²C",
+      "dedup_ms": 30000
+    },
+    {
+      "id": "new-spi",
+      "match": {
+        "provider": "spi.device",
+        "event": "add"
+      },
+      "severity": "medium",
+      "title": "Зарегистрировано SPI-устройство",
+      "dedup_ms": 30000
+    },
+    {
+      "id": "module-loaded",
+      "match": {
+        "provider": "kernel.module",
+        "event": "live",
+        "where": [
+          {
+            "field": "name",
+            "op": "not_trusted",
+            "value": "modules"
+          }
+        ]
+      },
+      "severity": "medium",
+      "title": "Загружен модуль ядра",
+      "dedup_ms": 30000
+    },
+    {
+      "id": "file-changed",
+      "match": {
+        "provider": "fs.integrity",
+        "event": "modified"
+      },
+      "severity": "medium",
+      "title": "Изменён контролируемый файл",
+      "dedup_ms": 30000
+    },
+    {
+      "id": "file-deleted",
+      "match": {
+        "provider": "fs.integrity",
+        "event": "deleted"
+      },
+      "severity": "high",
+      "title": "Удалён контролируемый файл",
+      "dedup_ms": 30000
+    },
+    {
+      "id": "file-created",
+      "match": {
+        "provider": "fs.integrity",
+        "event": "created"
+      },
+      "severity": "low",
+      "title": "Создан контролируемый файл",
+      "dedup_ms": 30000
+    },
+    {
+      "id": "boot-disabled",
+      "match": {
+        "provider": "security.boot",
+        "metric": "status",
+        "where": [
+          {
+            "field": "value",
+            "op": "eq",
+            "value": "disabled"
+          }
+        ]
+      },
+      "severity": "high",
+      "title": "Secure Boot отключён",
+      "dedup_ms": 30000
+    },
+    {
+      "id": "root-plain",
+      "match": {
+        "provider": "storage.rootfs",
+        "metric": "status",
+        "where": [
+          {
+            "field": "value",
+            "op": "eq",
+            "value": "disabled"
+          }
+        ]
+      },
+      "severity": "critical",
+      "title": "Корневая ФС без DM-crypt",
+      "dedup_ms": 30000
+    },
+    {
+      "id": "network-spike",
+      "match": {
+        "provider": "net.local",
+        "metric": "rx_bytes_per_sec",
+        "where": [
+          {
+            "field": "value",
+            "op": "gt",
+            "value": 10000000
+          }
+        ]
+      },
+      "severity": "medium",
+      "title": "Превышен порог входящего трафика",
+      "dedup_ms": 10000
+    },
+    {
+      "id": "open-ports",
+      "match": {
+        "provider": "system.metrics",
+        "metric": "ports",
+        "where": [
+          {
+            "field": "value",
+            "op": "gt",
+            "value": 16
+          }
+        ]
+      },
+      "severity": "medium",
+      "title": "Обнаружено больше открытых TCP-портов",
+      "dedup_ms": 30000
+    },
+    {
+      "id": "media-changed",
+      "match": {
+        "provider": "media.topology",
+        "event": "topology_changed"
+      },
+      "severity": "low",
+      "title": "Изменилась топология Media Controller",
+      "dedup_ms": 30000
+    }
+  ],
+  "trusted": {
+    "pci-vendors": [
+      32902,
+      6900
+    ],
+    "usb-vendors": [
+      7531,
+      1133
+    ],
+    "i2c-addresses": [
+      72,
+      104
+    ],
+    "modules": []
+  }
+}

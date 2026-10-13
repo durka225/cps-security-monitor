@@ -1,0 +1,85 @@
+{
+  "id": 5,
+  "provider": "i2c.device",
+  "api": 1,
+  "space": "kernel",
+  "selectors": {
+    "adapter": {
+      "id": 1,
+      "type": "u32",
+      "field": "adapter",
+      "wildcard": true
+    },
+    "address": {
+      "id": 2,
+      "type": "u16",
+      "field": "address",
+      "max": 1023,
+      "list": true
+    }
+  },
+  "events": {
+    "add": {
+      "id": 1,
+      "fields": [
+        "name",
+        "adapter",
+        "address"
+      ]
+    },
+    "remove": {
+      "id": 2,
+      "fields": [
+        "name",
+        "adapter",
+        "address"
+      ]
+    },
+    "bind": {
+      "id": 3,
+      "fields": [
+        "name",
+        "adapter",
+        "address"
+      ]
+    },
+    "unbind": {
+      "id": 4,
+      "fields": [
+        "name",
+        "adapter",
+        "address"
+      ]
+    }
+  },
+  "metrics": {},
+  "fields": {
+    "name": {
+      "id": 1,
+      "type": "string",
+      "title": "Имя",
+      "max_bytes": 64
+    },
+    "adapter": {
+      "id": 2,
+      "type": "u32",
+      "title": "Адаптер"
+    },
+    "address": {
+      "id": 3,
+      "type": "u16",
+      "title": "Адрес",
+      "display": "hex"
+    }
+  },
+  "ui": {
+    "title": "I²C",
+    "description": "Логическая регистрация клиентов I²C в Linux.",
+    "identity": [
+      "adapter",
+      "address"
+    ],
+    "level": "Linux bus"
+  },
+  "module": "cps_i2c"
+}
