@@ -1,0 +1,16 @@
+/build/
+/frontend/node_modules/
+/frontend/dist/
+/kernel/*.ko
+/kernel/*.o
+/kernel/*.mod*
+/kernel/.*.cmd
+/kernel/**/.*.cmd
+/kernel/**/.*.d
+/kernel/**/*.o
+/kernel/Module.symvers
+/kernel/modules.order
+*.db*
+*.cpsb
+runtime.json
+qemu/state/
