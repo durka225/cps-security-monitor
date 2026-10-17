@@ -1,4 +1,4 @@
-﻿#include <linux/kernel.h>
+#include <linux/kernel.h>
 #include <linux/module.h>
 #include <linux/notifier.h>
 #include <linux/string.h>
@@ -37,7 +37,7 @@ static int cps_module_notify(struct notifier_block *nb,
 	if (!mod)
 		return NOTIFY_DONE;
 
-	taint = get_taint();
+	taint = mod->taints;
 	snprintf(detail, sizeof(detail), "module=%s mod_taints=0x%x",
 		 mod->name, taint);
 
@@ -66,7 +66,7 @@ int cps_integrity_monitor_init(void)
 		return rc;
 	g_mod_registered = true;
 
-	taint = get_taint();
+	taint = THIS_MODULE->taints;
 	snprintf(detail, sizeof(detail), "init_ok mod_taints=0x%x", taint);
 	cps_emit_integrity_event(CPS_EVT_KERNEL_INTEGRITY, CPS_SEV_INFO,
 				 taint, detail);

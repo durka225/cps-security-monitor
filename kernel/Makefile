@@ -1,4 +1,4 @@
-﻿obj-m += cps_secmon.o
+obj-m += cps_secmon.o
 
 cps_secmon-y := \
 	src/main.o \
@@ -8,7 +8,7 @@ cps_secmon-y := \
 	src/device_monitor.o \
 	src/integrity_monitor.o
 
-ccflags-y := -I$(src)/../shared/include -Wall -Wextra
+ccflags-y := -I$(src)/../shared/include -Wall
 
 KDIR ?= /lib/modules/$(shell uname -r)/build
 PWD  := $(shell pwd)
