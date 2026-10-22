@@ -1,3 +1,13 @@
 ccflags-y += -I$(src)/include -I$(src)/../include/uapi
 obj-m := cps_core.o
 cps_core-y := core/config.o core/queue.o core/device.o
+
+ifneq ($(filter y m,$(CONFIG_PCI)),)
+obj-m += cps_pci.o
+cps_pci-y := providers/pci.o
+endif
+
+ifneq ($(filter y m,$(CONFIG_USB)),)
+obj-m += cps_usb.o
+cps_usb-y := providers/usb.o
+endif
