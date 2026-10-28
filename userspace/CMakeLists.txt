@@ -13,7 +13,7 @@ find_path(LIBYAML_INCLUDE_DIR yaml.h REQUIRED)
 find_library(LIBYAML_LIBRARY yaml REQUIRED)
 
 add_library(cpsmonitor SHARED
-  lib/common.cpp)
+  lib/common.cpp lib/profile.cpp)
 target_include_directories(cpsmonitor PUBLIC lib ../include/uapi PRIVATE "${LIBYAML_INCLUDE_DIR}")
 target_link_libraries(cpsmonitor PUBLIC JsonCpp::JsonCpp
   PRIVATE yaml-cpp::yaml-cpp "${LIBYAML_LIBRARY}" OpenSSL::Crypto Threads::Threads)
