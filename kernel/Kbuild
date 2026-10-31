@@ -1,7 +1,8 @@
 ccflags-y += -I$(src)/include -I$(src)/../include/uapi
-obj-m := cps_core.o cps_module.o
+obj-m := cps_core.o cps_module.o cps_platform.o
 cps_core-y := core/config.o core/queue.o core/device.o
 cps_module-y := providers/module.o
+cps_platform-y := providers/platform.o
 
 ifneq ($(filter y m,$(CONFIG_PCI)),)
 obj-m += cps_pci.o
@@ -11,6 +12,16 @@ endif
 ifneq ($(filter y m,$(CONFIG_USB)),)
 obj-m += cps_usb.o
 cps_usb-y := providers/usb.o
+endif
+
+ifneq ($(filter y m,$(CONFIG_I2C)),)
+obj-m += cps_i2c.o
+cps_i2c-y := providers/i2c.o
+endif
+
+ifneq ($(filter y m,$(CONFIG_SPI)),)
+obj-m += cps_spi.o
+cps_spi-y := providers/spi.o
 endif
 
 ifeq ($(CONFIG_NETFILTER),y)
