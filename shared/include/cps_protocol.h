@@ -1,15 +1,7 @@
-﻿#ifndef CPS_SECMON_PROTOCOL_H
+#ifndef CPS_SECMON_PROTOCOL_H
 #define CPS_SECMON_PROTOCOL_H
 
-#ifdef __KERNEL__
 #include <linux/types.h>
-#else
-#include <stdint.h>
-typedef uint32_t __u32;
-typedef uint64_t __u64;
-typedef int32_t __s32;
-#endif
-// TODO: verify alignment on arm64
 
 #define CPS_DEVICE_NAME "cps_secmon"
 #define CPS_DEVICE_PATH "/dev/cps_secmon"
