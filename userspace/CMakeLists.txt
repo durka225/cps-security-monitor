@@ -13,14 +13,18 @@ find_path(LIBYAML_INCLUDE_DIR yaml.h REQUIRED)
 find_library(LIBYAML_LIBRARY yaml REQUIRED)
 
 add_library(cpsmonitor SHARED
-  lib/common.cpp lib/profile.cpp)
+  lib/common.cpp lib/profile.cpp lib/kernel.cpp)
 target_include_directories(cpsmonitor PUBLIC lib ../include/uapi PRIVATE "${LIBYAML_INCLUDE_DIR}")
 target_link_libraries(cpsmonitor PUBLIC JsonCpp::JsonCpp
   PRIVATE yaml-cpp::yaml-cpp "${LIBYAML_LIBRARY}" OpenSSL::Crypto Threads::Threads)
 set_target_properties(cpsmonitor PROPERTIES VERSION ${PROJECT_VERSION} SOVERSION 0)
 target_compile_options(cpsmonitor PRIVATE -Wall -Wextra -Wpedantic)
 
-install(TARGETS cpsmonitor LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR} RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+add_executable(cpsctl tools/cpsctl.cpp)
+target_link_libraries(cpsctl PRIVATE cpsmonitor)
+target_compile_options(cpsctl PRIVATE -Wall -Wextra -Wpedantic)
+
+install(TARGETS cpsmonitor cpsctl LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR} RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES lib/cps.hpp ../include/uapi/cps_monitor.h
   DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/cpsmonitor)
 install(FILES ../shared/catalog.json DESTINATION ${CMAKE_INSTALL_DATADIR}/cps-monitor)
