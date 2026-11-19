@@ -30,6 +30,15 @@ add_executable(cpsctl tools/cpsctl.cpp)
 target_link_libraries(cpsctl PRIVATE cpsmonitor)
 target_compile_options(cpsctl PRIVATE -Wall -Wextra -Wpedantic)
 
+option(CPS_WITH_DAEMON "Build the Drogon HTTP / WebSocket daemon" ON)
+if(CPS_WITH_DAEMON)
+  find_package(Drogon CONFIG REQUIRED)
+  add_executable(cps-monitor-daemon daemon/main.cpp daemon/service.cpp)
+  target_link_libraries(cps-monitor-daemon PRIVATE cpsmonitor Drogon::Drogon Threads::Threads)
+  target_compile_options(cps-monitor-daemon PRIVATE -Wall -Wextra -Wpedantic)
+  install(TARGETS cps-monitor-daemon RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+endif()
+
 install(TARGETS cpsmonitor cpsctl LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR} RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES lib/cps.hpp lib/storage.hpp lib/providers.hpp ../include/uapi/cps_monitor.h
   DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/cpsmonitor)
