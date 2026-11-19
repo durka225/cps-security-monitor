@@ -1,0 +1,206 @@
+openapi: 3.1.0
+info:
+  title: CPS Security Monitor API
+  version: 0.1.0
+servers:
+  - url: http://127.0.0.1:8080
+paths:
+  /api/health:
+    get:
+      summary: Состояние мониторинга и хранилища
+      responses:
+        "200": {description: Состояние ok или degraded}
+  /api/system:
+    get:
+      summary: Последний снимок системных метрик
+      responses:
+        "200": {description: Объект метрик}
+  /api/catalog:
+    get:
+      summary: Каталог и SHA-256 его схемы
+      responses:
+        "200": {description: JSON-каталог}
+  /api/profile:
+    get:
+      summary: Применённый профиль
+      responses:
+        "200": {description: JSON профиля}
+  /api/monitors:
+    get:
+      summary: Экземпляры с текущим состоянием
+      responses:
+        "200": {description: Массив экземпляров}
+  /api/monitors/{id}:
+    parameters: [{$ref: "#/components/parameters/Id"}]
+    get:
+      summary: Экземпляр со снимком и инвентарём
+      responses:
+        "200": {description: Экземпляр}
+        "404": {description: Экземпляр отсутствует}
+  /api/driver/info:
+    get:
+      summary: ABI, generation, состояние и экземпляры
+      responses:
+        "200": {description: Информация о драйвере}
+  /api/driver/stats:
+    get:
+      summary: Очередь и потери
+      responses:
+        "200": {description: Счётчики при доступности}
+  /api/security/status:
+    get:
+      summary: Индекс, полнота, открытые инциденты и штрафы
+      responses:
+        "200": {description: Сводка безопасности}
+  /api/events:
+    get:
+      summary: События с сортировкой по убыванию ID
+      parameters:
+        - {$ref: "#/components/parameters/Limit"}
+        - {$ref: "#/components/parameters/Before"}
+        - {$ref: "#/components/parameters/Monitor"}
+        - {$ref: "#/components/parameters/Search"}
+      responses:
+        "200": {$ref: "#/components/responses/Events"}
+  /api/metrics:
+    get:
+      summary: Метрики с сортировкой по убыванию ID
+      parameters:
+        - {$ref: "#/components/parameters/Limit"}
+        - {$ref: "#/components/parameters/Before"}
+        - {$ref: "#/components/parameters/Monitor"}
+      responses:
+        "200": {$ref: "#/components/responses/Events"}
+  /api/events/export:
+    get:
+      summary: Выгрузка страницы событий
+      parameters:
+        - {$ref: "#/components/parameters/Limit"}
+        - {$ref: "#/components/parameters/Before"}
+        - {$ref: "#/components/parameters/Monitor"}
+        - {$ref: "#/components/parameters/Search"}
+        - name: format
+          in: query
+          schema: {type: string, enum: [json, csv], default: json}
+      responses:
+        "200":
+          description: Файл выбранного формата
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: "#/components/schemas/Event"}}
+            text/csv:
+              schema: {type: string}
+  /api/incidents:
+    get:
+      summary: Инциденты и последние комментарии
+      responses:
+        "200": {description: Массив инцидентов}
+  /api/incidents/{id}:
+    parameters: [{$ref: "#/components/parameters/Id"}]
+    patch:
+      summary: Изменение статуса инцидента
+      parameters: [{$ref: "#/components/parameters/Local"}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [status]
+              properties:
+                status: {type: string, enum: [new, ack, investigating, closed]}
+      responses:
+        "200": {description: Статус сохранён}
+        "400": {description: Неверный запрос}
+        "403": {description: Требуется локальный клиент и заголовок X-CPS-Local}
+        "404": {description: Инцидент отсутствует}
+  /api/incidents/{id}/comments:
+    parameters: [{$ref: "#/components/parameters/Id"}]
+    post:
+      summary: Добавление комментария
+      parameters: [{$ref: "#/components/parameters/Local"}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [text]
+              properties:
+                text: {type: string, minLength: 1, maxLength: 2048}
+      responses:
+        "200": {description: Комментарий сохранён}
+        "400": {description: Неверный запрос или длина более 2048 байт UTF-8}
+        "403": {description: Требуется локальный клиент и заголовок X-CPS-Local}
+        "404": {description: Инцидент отсутствует}
+  /api/settings:
+    get:
+      summary: Режим и параметры хранения
+      responses:
+        "200": {description: Настройки только для чтения}
+  /api/trusted:
+    get:
+      summary: Текущие наборы доверия
+      responses:
+        "200": {description: Наборы только для чтения}
+  /ws/events:
+    get:
+      summary: WebSocket с уведомлениями resync и driver.events_lost
+      responses:
+        "101": {description: Канал подписки}
+components:
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      schema: {type: integer, minimum: 1}
+    Monitor:
+      name: monitor
+      in: query
+      schema: {type: integer, minimum: 0, maximum: 4294967295}
+    Before:
+      name: before
+      in: query
+      description: Верхняя исключающая граница ID для следующей страницы
+      schema: {type: integer, minimum: 0}
+    Limit:
+      name: limit
+      in: query
+      schema: {type: integer, minimum: 1, maximum: 500, default: 100}
+    Search:
+      name: q
+      in: query
+      schema: {type: string, maxLength: 128}
+    Local:
+      name: X-CPS-Local
+      in: header
+      required: true
+      schema: {type: string, const: "1"}
+  responses:
+    Events:
+      description: Страница нормализованных наблюдений
+      content:
+        application/json:
+          schema: {type: array, items: {$ref: "#/components/schemas/Event"}}
+  schemas:
+    Event:
+      type: object
+      required: [id, boot_id, generation, sequence, timestamp, provider, monitor_id, fields, source, quality]
+      properties:
+        id: {type: integer}
+        boot_id: {type: string}
+        generation: {type: integer}
+        sequence: {type: [string, "null"]}
+        monotonic_ns: {type: string}
+        sequence_gap: {type: integer}
+        timestamp: {type: integer, description: UTC Unix epoch в миллисекундах}
+        provider: {type: string}
+        monitor_id: {type: integer}
+        event: {type: string}
+        metric: {type: string}
+        fields: {type: object}
+        source: {type: string, enum: [kernel, userspace]}
+        quality: {type: string, enum: [ok, unavailable]}
