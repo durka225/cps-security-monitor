@@ -7,6 +7,7 @@
 #include <cstddef>
 #include <cstring>
 #include <fstream>
+#include <iterator>
 #include <limits>
 #include <map>
 #include <set>
@@ -45,10 +46,46 @@ bool includes(const Json& array, const std::string& value) {
     return std::find(array.begin(), array.end(), Json(value)) != array.end();
 }
 
+Fd open_components(std::string_view path, int flags) {
+    if (!path.starts_with('/')) {
+        errno = EINVAL;
+        return Fd{};
+    }
+    const auto last = path.find_last_not_of('/');
+    if (last == std::string_view::npos) return Fd(::open("/", flags | O_DIRECTORY));
+    const auto relative = fs::path(path.substr(0, last + 1)).relative_path();
+    Fd parent(::open("/", O_PATH | O_DIRECTORY | O_CLOEXEC));
+    if (!parent) return Fd{};
+    for (auto part = relative.begin(); part != relative.end(); ++part) {
+        if (*part == "." || *part == "..") {
+            errno = EINVAL;
+            return Fd{};
+        }
+        if (std::next(part) == relative.end()) return Fd(::openat(parent.get(), part->c_str(), flags));
+        Fd next(::openat(parent.get(), part->c_str(), O_PATH | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC));
+        if (!next) return Fd{};
+        parent = std::move(next);
+    }
+    errno = EINVAL;
+    return Fd{};
+}
+
 Fd safe_open(const std::string& path, int flags) {
-    const open_how how{.flags = static_cast<__u64>(flags | O_CLOEXEC | O_NOFOLLOW | ((flags & O_PATH) ? 0 : O_NONBLOCK)),
-                       .mode = 0, .resolve = RESOLVE_NO_SYMLINKS | RESOLVE_NO_MAGICLINKS};
-    return Fd(static_cast<int>(::syscall(SYS_openat2, AT_FDCWD, path.c_str(), &how, sizeof(how))));
+    flags |= O_CLOEXEC | O_NOFOLLOW | ((flags & O_PATH) ? 0 : O_NONBLOCK);
+    const open_how how{.flags = static_cast<__u64>(flags), .mode = 0,
+                       .resolve = RESOLVE_NO_SYMLINKS | RESOLVE_NO_MAGICLINKS};
+    Fd fd(static_cast<int>(::syscall(SYS_openat2, AT_FDCWD, path.c_str(), &how, sizeof(how))));
+    // systemd's RestrictSUIDSGID can leave openat2 unavailable.
+    if (!fd && errno == ENOSYS) fd = open_components(path, flags);
+    if (fd && (flags & O_PATH)) {
+        struct stat info{};
+        if (::fstat(fd.get(), &info) < 0) return Fd{};
+        if (S_ISLNK(info.st_mode)) {
+            errno = ELOOP;
+            return Fd{};
+        }
+    }
+    return fd;
 }
 
 Json event_for(const Json& monitor, const std::string& boot, std::string_view kind,
