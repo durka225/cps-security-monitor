@@ -1,4 +1,4 @@
-﻿#include "application/security_rules.hpp"
+#include "application/security_rules.hpp"
 
 #include <array>
 #include <functional>
@@ -67,6 +67,9 @@ std::optional<domain::SecurityAlert> rule_usb_attach(const domain::SecurityEvent
 
 std::optional<domain::SecurityAlert> rule_bus_or_net_attach(const domain::SecurityEvent& evt) {
     if (evt.type != CPS_EVT_NET_REGISTER && evt.type != CPS_EVT_BUS_ADD) {
+        return std::nullopt;
+    }
+    if (evt.type == CPS_EVT_NET_REGISTER && starts_with(evt.detail, "iface=lo ")) {
         return std::nullopt;
     }
 

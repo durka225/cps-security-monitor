@@ -1,4 +1,4 @@
-﻿#include "presentation/http_server.hpp"
+#include "presentation/http_server.hpp"
 
 #include <filesystem>
 #include <fstream>
@@ -129,6 +129,7 @@ HttpServer::HttpServer(ServerConfig cfg,
 
 bool HttpServer::run() {
     httplib::Server svr;
+    svr.new_task_queue = [] { return new httplib::ThreadPool(16); };
     server_handle_ = &svr;
 
     register_api_routes(svr, store_, monitor_, stopping_);
