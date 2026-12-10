@@ -69,11 +69,19 @@ function selects(instance: Profile['monitors'][number], sample: Sample) {
   const provider = catalog.providers.find(item => item.provider === instance.provider);
   return Object.entries(instance.select ?? {}).every(([key, spec]) => {
     const selector = provider?.selectors[key];
-    if (!selector?.field || spec === '*') return true;
+    if (spec === '*') return true;
     const values: Scalar[] = Array.isArray(spec) ? spec : [spec];
+    if (selector?.type === 'path') {
+      const observed = sample.fields.path ??
+        (typeof sample.fields.name === 'string' ? '/dev/' + sample.fields.name : null);
+      return typeof observed === 'string' && values.some(value => typeof value === 'string' &&
+        (observed === value || (key === 'paths' && observed.startsWith(value.replace(/\/+$/, '') + '/'))));
+    }
+    const field = selector?.field;
+    if (!field) return true;
     return values.some(value => {
       const compare = selector.values && typeof value === 'string' ? selector.values[value] : value;
-      return sample.fields[selector.field!] === compare;
+      return sample.fields[field] === compare;
     });
   });
 }
@@ -242,7 +250,7 @@ export function demoProvider(): DataProvider {
 }
 
 async function api<T>(path: string, method = 'GET', body?: object): Promise<T> {
-  const result = await fetch('/api' + path, { method, cache: 'no-store',
+  const result = await fetch('/api' + path, { method, cache: 'no-store', signal: AbortSignal.timeout(6000),
     headers: body ? { 'Content-Type': 'application/json', 'X-CPS-Local': '1' } : undefined,
     body: body ? JSON.stringify(body) : undefined });
   if (!result.ok) throw new Error('Сервер CPS вернул HTTP ' + result.status);
@@ -275,7 +283,13 @@ export function liveProvider(): DataProvider {
         if (stopped) return;
         const protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
         socket = new WebSocket(protocol + '//' + location.host + '/ws/events');
-        socket.onopen = () => { retry = 1000; reload(); };
+        socket.onopen = () => {
+          retry = 1000;
+          catalogCache = undefined;
+          profileCache = undefined;
+          trustCache = undefined;
+          reload();
+        };
         socket.onmessage = () => reload();
         socket.onclose = () => {
           if (stopped) return;
