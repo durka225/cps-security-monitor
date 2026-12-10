@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(cps_security_monitor VERSION 0.1.0 LANGUAGES CXX)
+project(cps_security_monitor VERSION 1.0.0 LANGUAGES CXX)
 include(GNUInstallDirs)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -23,7 +23,7 @@ add_library(cpsmonitor SHARED
 target_include_directories(cpsmonitor PUBLIC lib ../include/uapi PRIVATE "${LIBYAML_INCLUDE_DIR}")
 target_link_libraries(cpsmonitor PUBLIC JsonCpp::JsonCpp
   PRIVATE yaml-cpp::yaml-cpp "${LIBYAML_LIBRARY}" OpenSSL::Crypto ${CPS_SQLITE_TARGET} Threads::Threads)
-set_target_properties(cpsmonitor PROPERTIES VERSION ${PROJECT_VERSION} SOVERSION 0)
+set_target_properties(cpsmonitor PROPERTIES VERSION ${PROJECT_VERSION} SOVERSION 1)
 target_compile_options(cpsmonitor PRIVATE -Wall -Wextra -Wpedantic)
 
 add_executable(cpsctl tools/cpsctl.cpp)
