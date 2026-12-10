@@ -1,0 +1,35 @@
+[Unit]
+Description=CPS Security Monitor
+Requires=cps-monitor-init.service
+After=cps-monitor-init.service
+
+[Service]
+Type=simple
+User=cps-monitor
+Group=cps-monitor
+Environment=HOME=/var/lib/cps-monitor
+UMask=0077
+StateDirectory=cps-monitor
+ExecStart=/usr/local/bin/cps-monitor-daemon --catalog /usr/local/share/cps-monitor/catalog.json --runtime /run/cps-monitor/runtime.json --db /var/lib/cps-monitor/cps.db --ui /usr/local/share/cps-monitor/ui
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+PrivateTmp=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+DevicePolicy=closed
+DeviceAllow=/dev/cps_monitor r
+IPAccounting=yes
+IPAddressDeny=any
+IPAddressAllow=localhost
+
+[Install]
+WantedBy=multi-user.target

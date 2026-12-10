@@ -1,0 +1,2 @@
+SUBSYSTEM=="misc", KERNEL=="cps_control", OWNER="root", GROUP="root", MODE="0600"
+SUBSYSTEM=="misc", KERNEL=="cps_monitor", OWNER="root", GROUP="cps-monitor", MODE="0640"

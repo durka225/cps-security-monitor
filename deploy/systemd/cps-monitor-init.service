@@ -1,0 +1,14 @@
+[Unit]
+Description=CPS Security Monitor driver activation
+Before=cps-monitor.service
+PartOf=cps-monitor.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+UMask=0027
+RuntimeDirectory=cps-monitor
+RuntimeDirectoryMode=0750
+Group=cps-monitor
+ExecStart=/usr/local/lib/cps-monitor/activate start
+ExecStop=/usr/local/lib/cps-monitor/activate stop

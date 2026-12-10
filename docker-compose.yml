@@ -1,0 +1,20 @@
+services:
+  qemu:
+    build:
+      context: .
+      dockerfile: Dockerfile.qemu
+    init: true
+    ports:
+      - "127.0.0.1:${CPS_HTTP_PORT:-8080}:8080"
+      - "127.0.0.1:${CPS_SSH_PORT:-2222}:2222"
+    volumes:
+      - cps-qemu:/state
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://127.0.0.1:8080/api/health"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 30m
+    stop_grace_period: 45s
+volumes:
+  cps-qemu:

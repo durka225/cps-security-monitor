@@ -1,0 +1,14 @@
+.git
+build
+frontend/node_modules
+frontend/dist
+kernel/**/*.o
+kernel/**/*.ko
+kernel/**/*.mod*
+kernel/**/.*.cmd
+kernel/**/.*.d
+kernel/Module.symvers
+kernel/modules.order
+*.db*
+*.cpsb
+qemu/state
