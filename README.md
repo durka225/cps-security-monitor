@@ -21,7 +21,9 @@ docker compose exec -T qemu python3 /src/qemu/qmp.py usb-add
 
 ## Автономное демо
 
-Требуется Node.js 22.22.0 или совместимая более новая версия.
+Онлайн-демо доступно на GitHub Pages: https://durka225.github.io/cps-security-monitor/
+
+Для локального запуска требуется Node.js 22.22.0 или совместимая более новая версия.
 
 ```bash
 cd frontend
