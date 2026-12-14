@@ -1,4 +1,4 @@
-﻿import type {
+import type {
   SecureBootStatus,
   SecurityAlert,
   SecurityEvent,
@@ -52,7 +52,7 @@ export function OverviewPanel({
             {overview?.secure_boot_enabled ? 'ВКЛ' : 'НЕ ПОДТВ.'}
           </div>
           <div className="metric-sub">
-            {secureBoot?.lockdown_mode || '—'}
+            lockdown: {secureBoot?.lockdown_mode || '—'}
           </div>
         </div>
 

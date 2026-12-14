@@ -1,4 +1,4 @@
-﻿import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { securityApi } from '../api/client';
 import type {
   DeviceInfo,
@@ -70,7 +70,7 @@ export function useSecurityData(): SecurityState {
     throttleRef.current = window.setTimeout(() => {
       throttleRef.current = null;
       void refresh();
-    }, 350);
+    }, 800);
   }, [refresh]);
 
   useEffect(() => {
